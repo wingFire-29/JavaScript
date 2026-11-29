@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Html events</title>
+</head>
+<body>
+    <body style="background-color: #414141; color: aliceblue;">
+    <h2>Amazing image</h2>
+    <div >
+        <ul id="images">
+            <li><img width="200px" id="photoshop" src="https://images.pexels.com/photos/3561339/pexels-photo-3561339.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt="photoshop"></li>
+            <li><img width="200px" id="japan" src="https://images.pexels.com/photos/3532553/pexels-photo-3532553.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><img width="200px" id="river" src="https://images.pexels.com/photos/3532551/pexels-photo-3532551.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><img width="200px" id="owl" src="https://images.pexels.com/photos/3532552/pexels-photo-3532552.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt="" ></li>
+            <li><img width="200px" id="prayer" src="https://images.pexels.com/photos/2522671/pexels-photo-2522671.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt="" onclick="alert('person is praying')"></li>
+            <li><a style="color: aliceblue;" href="https://google.com" id="google">Google</a></li>
+        </ul>
+   </div>
+   <div id="box" style="color: black;">
+    Hover over me!
+</div>
+    
+</body>
+<script>
+    // document.getElementById('owl').onclick = function(){
+    //     alert("owl clicked")
+    // }
+    
+    /*
+    what to study in this:
+    type,timestamp, defaultPrevented
+    target, toElement, srcElement, currentTarget,
+    client, clienty, screenX, screeny
+    altkey, ctrlkey, shiftkey, keyCode    
+    */
+   //box hovering effect
+   // const box = document.getElementById('box');
+   
+   // box.addEventListener("mouseenter", () => {
+    //     box.style.backgroundColor = "red";
+    // });
+    /*
+    document.getElementById('images').addEventListener('click',function(e){
+        console.log("Clicked inside the ul");
+    }, false)
+    //this is called bubbling effect goes bottom se top
+    //if we will do true at the end then capturing works which goes top se bottom
+    document.getElementById('owl').addEventListener('click',function(e){
+        console.log("owl clicked");
+        e.stopPropagation() // this will stop bubbling
+    },false)
+    //if we use stop propagation function then we have to do false for the parent div but for the child div we can do either
+    
+    document.getElementById('google').addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        console.log('google clicked');
+    },false)
+    */
+
+    //doing this can remove the whole ul if gets clicked on li and not image so we will use if else 
+    document.querySelector('#images').addEventListener('click',function(e){
+        // console.log(e.target.parentNode);
+        if(e.target.tagName==='IMG'){
+            console.log(e.target.id);
+            let removeit = e.target.parentNode;
+            removeit.remove()
+        }
+    },false)
+    // removeit.parentNode.removeChild(removeit);
+</script>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Hello duniya!</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+    <div id="text">Hello</div>
+</body>
+<script>
+   let intervalChange;
+   let count = 0;
+    const textChange = function(){
+        document.querySelector('#text').innerHTML = `Hi Parag! ${count++}`;
+    }
+    document.querySelector("#start").addEventListener('click',function(){
+        if(!intervalChange){
+            intervalChange = setInterval(textChange,1000);
+        }
+    })
+
+     document.querySelector("#stop").addEventListener('click',function(){
+        clearInterval(intervalChange);
+        intervalChange = null;
+        
+    })
+
+    
+    
+</script>
+</html>
